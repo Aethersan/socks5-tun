@@ -8,6 +8,7 @@ const cli = cac();
 cli
   .command("run <address>, <port>", "Run the SOCKS5 tunnel (IPv4 address or presets: gateway, local)")
   .option("--show-logs [show-logs]", "Show tun2socks logs", { default: false })
+  .option("--enable-ipv6 [disable-ipv6]", "Enable IPv6 Routing", { default: false})
   .option("--exclude", "IPv4 or CIDR to exclude from the tunnel (192.168.0.0/16,...)")
   .option("--exclude6", "IPv6 to exclude from the tunnel")
   .action((address, port, options) => {
@@ -15,6 +16,7 @@ cli
     CONFIG.showLogs = options.showLogs;
     CONFIG.excludedAddresses.push(...getAddresses(options.exclude));
     CONFIG.excludedIPv6Addresses.push(...getAddresses(options.exclude6))
+    CONFIG.enableIPv6 = options.enableIpv6
     if (address === "local") {
       CONFIG.address = "127.0.0.1";
     } else if (address !== "gateway") {

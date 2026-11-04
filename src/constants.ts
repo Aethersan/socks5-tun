@@ -15,6 +15,7 @@ interface ConfigType {
   showLogs: boolean;
   excludedAddresses: string[];
   excludedIPv6Addresses: string[]
+  enableIPv6: boolean
 }
 
 export const CONFIG: ConfigType = {
@@ -24,6 +25,7 @@ export const CONFIG: ConfigType = {
   tun2socksPath: `/usr/local/bin/tun2socks`,
   lockFilePath: "/tmp/socks5-tun.lock",
   showLogs: false,
+  enableIPv6: false,
   excludedAddresses: [
     "127.0.0.0/8",
     "192.168.0.0/16",
