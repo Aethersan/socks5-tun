@@ -4,12 +4,13 @@ import { CONFIG } from "./constants.ts";
 import fs from "fs";
 import pc from "picocolors"
 
+const isLocalProxy = CONFIG.address === "127.0.0.1"
+
 export async function startTunnel() {
   await init();
   await cleanup();
 
   console.log(pc.gray("Starting tunnel..."));
-  const isLocalProxy = CONFIG.address === "127.0.0.1"
   try {
     await $`ip tuntap add mode tun dev tun0`.nothrow().quiet();
     await $`ip addr add 198.18.0.1/24 dev tun0`.nothrow();
@@ -73,10 +74,12 @@ export async function init() {
     process.exit(1);
   }
 
-  const { exitCode } = await $`ip route | grep "^default"`.nothrow().quiet();
-  if (exitCode === 1) {
-    console.log(pc.red("No default route detected: not connected to any network."));
-    process.exit(1);
+  if (!isLocalProxy) {
+    const { exitCode } = await $`ip route | grep "^default"`.nothrow().quiet();
+    if (exitCode === 1) {
+      console.log(pc.red("No default route detected: not connected to any network."));
+      process.exit(1);
+    }
   }
 
   if (!Bun.which("tun2socks")) {
