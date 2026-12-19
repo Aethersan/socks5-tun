@@ -1,8 +1,9 @@
 {
   "name": "socks5-tun",
+  "main": "./src/cli.ts",
   "scripts": {
     "dev": "bun run ./src/cli.ts",
-    "build": "bun build --compile --minify ./src/cli.ts --outfile ./dist/socks5-tun"
+    "build": "bun compile --trim --outfile ./dist/socks5-tun"
   },
   "private": true,
   "devDependencies": {
