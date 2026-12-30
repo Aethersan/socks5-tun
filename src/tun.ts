@@ -1,5 +1,4 @@
 import { $ } from "bun";
-import { installTun2Socks } from "./utils.ts";
 import { CONFIG } from "./constants.ts";
 import fs from "fs";
 import pc from "picocolors"
@@ -83,8 +82,8 @@ export async function init() {
   }
 
   if (!Bun.which("tun2socks")) {
-    console.log(pc.gray("Tun2socks not found, installing..."))
-    await installTun2Socks()
+    console.log(pc.gray("tun2socks not found, please install it first."))
+    process.exit(1)
   }
 
   const lockFile = Bun.file(CONFIG.lockFilePath);
